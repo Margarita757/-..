@@ -1,0 +1,170 @@
+/* Визначаємо змінні для кольорів, щоб легко їх змінювати та створювати круту палітру */
+:root {
+    --dark-jungle-bg: #1a2a3a; /* Дуже темний, майже чорний фон джунглів */
+    --deep-forest-green: #2e4a3a; /* Глибокий зелений для градієнта */
+    --volcanic-red: #e74c3c; /* Акцентний червоний (лава) */
+    --ancient-stone-light: #ecf0f1; /* Світлий камінь для контейнера */
+    --ancient-stone-dark: #34495e; /* Темний камінь для тексту */
+    --dino-glow-green: #4CAF50; /* Світіння динозаврів (зелений) */
+    --dino-glow-blue: #2196F3; /* Світіння динозаврів (синій) */
+    --dino-glow-orange: #FFC107; /* Світіння динозаврів (помаранчевий) */
+
+    /* Нові змінні для "потертого" тексту */
+    --worn-text-color-h1: #b0b0b0; /* Світліший сірий для заголовка */
+    --worn-text-color-p-intro: #a0a0a0; /* Середній сірий для вступного тексту */
+    --worn-text-color-p-item: #888888; /* Темніший сірий для тексту в елементах */
+}
+
+/* Загальні стилі для всього тіла сторінки */
+body {
+    font-family: 'Open Sans', sans-serif; /* Основний шрифт */
+    background-color: var(--dark-jungle-bg);
+    color: var(--ancient-stone-dark);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    box-sizing: border-box;
+    line-height: 1.6;
+
+    /* Більш складний фоновий градієнт з анімацією "туману" або "руху" */
+    background: linear-gradient(135deg, var(--dark-jungle-bg) 0%, var(--deep-forest-green) 50%, var(--dark-jungle-bg) 100%);
+    background-size: 300% 300%; /* Збільшуємо розмір для плавного руху */
+    animation: gradientShift 20s ease infinite alternate; /* Повільна і плавна анімація */
+    overflow-x: hidden; /* Запобігаємо горизонтальному скролу при анімації */
+}
+
+/* Анімація для фону body (плавне зміщення градієнта) */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Контейнер для всього вмісту */
+.container {
+    max-width: 1200px;
+    width: 100%;
+    background-color: var(--ancient-stone-light);
+    padding: 40px;
+    border-radius: 15px;
+    /* Посилена тінь з легким світінням */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 0.1);
+    text-align: center;
+    animation: fadeIn 1.2s ease-out; /* Більш плавна анімація появи */
+    border: 2px solid var(--deep-forest-green); /* Додаємо рамку в колір джунглів */
+    position: relative; /* Для можливих майбутніх ефектів */
+}
+
+/* Анімація появи контейнера */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Нова анімація для "падаючого" тексту */
+@keyframes fallAndJitter {
+    0% { transform: translateY(0px) rotateZ(0deg); }
+    25% { transform: translateY(1px) rotateZ(0.2deg); }
+    50% { transform: translateY(0px) rotateZ(-0.2deg); }
+    75% { transform: translateY(1px) rotateZ(0.1deg); }
+    100% { transform: translateY(0px) rotateZ(0deg); }
+}
+
+/* Стилі для заголовків */
+h1 {
+    font-family: 'Press Start 2P', cursive; /* Ігровий шрифт для головного заголовка */
+    color: var(--worn-text-color-h1); /* Вицвілий колір */
+    margin-bottom: 25px;
+    font-size: 3.5em; /* Збільшуємо розмір */
+    /* Тіні для ефекту "потертості" або "старого каменю" */
+    text-shadow: 
+        1px 1px 2px rgba(0, 0, 0, 0.5), /* Основна тінь */
+        -1px -1px 2px rgba(255, 255, 255, 0.1), /* Світла тінь для об'єму */
+        0 0 5px rgba(255, 255, 255, 0.05); /* Дуже легке світіння */
+    letter-spacing: 3px; /* Збільшуємо відстань між буквами */
+    /* Комбінуємо пульсацію та нову анімацію "падання" */
+    animation: pulseText 2s infinite alternate, fallAndJitter 3s infinite alternate ease-in-out;
+}
+
+/* Анімація пульсації тексту (для h1) */
+@keyframes pulseText {
+    0% { transform: scale(1); text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5), -1px -1px 2px rgba(255, 255, 255, 0.1), 0 0 5px rgba(255, 255, 255, 0.05); }
+    100% { transform: scale(1.02); text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6), -2px -2px 4px rgba(255, 255, 255, 0.2), 0 0 10px rgba(255, 255, 255, 0.1); }
+}
+
+h2 {
+    font-family: 'Press Start 2P', cursive; /* Ігровий шрифт для назв динозаврів */
+    color: var(--dino-glow-blue); /* Синє світіння для назв */
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 2em; /* Збільшуємо розмір */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2), 0 0 10px var(--dino-glow-blue); /* Тінь і світіння */
+}
+
+/* Стиль для вступного тексту (більш вицвілий і "падаючий") */
+.intro-text {
+    font-size: 1.3em; /* Збільшуємо розмір */
+    color: var(--worn-text-color-p-intro); /* Вицвілий колір */
+    margin-bottom: 40px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 700; /* Робимо жирніше */
+    line-height: 1.8;
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.1); /* Ледь помітна тінь для "потертості" */
+    animation: fallAndJitter 4s infinite alternate ease-in-out; /* Застосовуємо анімацію "падання" */
+}
+
+/* Галерея динозаврів - використовуємо Flexbox */
+.dinosaur-RAX {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px; /* Збільшуємо відступи */
+    margin-top: 30px;
+}
+
+/* Окремий елемент динозавра */
+.dinosaur-RAX1 {
+    background-color: #ffffff;
+    border: 3px solid var(--deep-forest-green); /* Більш виразна рамка */
+    border-radius: 15px; /* Більш заокруглені кути */
+    padding: 25px; /* Збільшуємо padding */
+    width: 380px; /* Збільшуємо ширину */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out, border-color 0.4s ease-out;
+    cursor: pointer;
+    overflow: hidden; /* Важливо для анімації зображень */
+    position: relative; /* Для можливих майбутніх ефектів */
+    animation: itemPulse 4s infinite ease-in-out alternate; /* Легка пульсація для карток */
+}
+
+/* Анімація пульсації для карток */
+@keyframes itemPulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.01); }
+}
+
+/* Ефект при наведенні на весь блок динозавра */
+.dinosaur-RAX1:hover {
+    transform: translateY(-15px) scale(1.05) rotateZ(-1deg); /* Сильніший підйом, збільшення і легкий нахил */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px var(--dino-glow-green); /* Посилена тінь і зелене світіння */
+    border-color: var(--dino-glow-green); /* Зміна кольору рамки на зелений */
+}
+
+/* Стиль для зображень динозаврів */
+.img {
+    max-width: 100%;
+    height: 280px; /* Збільшуємо висоту */
+    object-fit: cover;
+    border-radius: 10px; /* Більш заокруглені кути */
+    margin-top: 15px;
+    border: 4px solid var(--dino-glow-orange); /* Яскрава помаранчева рамка */
+    transition: transform 2s ease-in-out;
+}
+.img:hover{
+    transform: rotate(360deg);
+}
